@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Hashemite University identity: crimson #A31E23, charcoal #212331, warm white #F9F9F6 */
+  --bg: #f6f5f1;
+  --card: #ffffff;
+  --fill: #f1efea;
+  --fill2: rgba(118, 112, 100, 0.12);
+  --label: #1a1b22;
+  --label2: rgba(46, 44, 52, 0.62);
+  --label3: rgba(46, 44, 52, 0.34);
+  --sep: rgba(46, 44, 52, 0.12);
+  --accent: #a31e23;
+  --accent-soft: rgba(163, 30, 35, 0.09);
+  --accent-ink: #ffffff;
+  --ink: #212331;
+  --ink2: #2b2d3b;
+  --gold: #c9a24b;
+  --red: #e5484d;
+  --orange: #e07b00;
+  --green: #1f9d55;
+  --blue: #0a6cff;
+  --map-outside: #e3dfd5;
+  --map-ground: #f1eee7;
+  --map-green: #d3e0c4;
+  --map-tree: #9dbb86;
+  --map-pitch: #bcd7a8;
+  --map-parking: #e4e1da;
+  --map-water: #b9d6ea;
+  --map-path: #ffffff;
+  --map-road: #ffffff;
+  --map-road-edge: #d4cfc3;
+  --map-building: #e2ddd2;
+  --map-building-named: #ecdcd8;
+  --map-roof: #ebe7df;
+  --map-building-edge: rgba(33, 35, 49, 0.2);
+  --map-fence: rgba(163, 30, 35, 0.35);
+}
+.dark {
+  --bg: #0e0e11;
+  --card: #1b1b20;
+  --fill: #26262c;
+  --fill2: rgba(150, 146, 160, 0.2);
+  --label: #f5f4f2;
+  --label2: rgba(240, 238, 245, 0.62);
+  --label3: rgba(240, 238, 245, 0.3);
+  --sep: rgba(240, 238, 245, 0.1);
+  --accent: #e0484e;
+  --accent-soft: rgba(224, 72, 78, 0.16);
+  --accent-ink: #ffffff;
+  --ink: #1f2130;
+  --ink2: #2a2d40;
+  --gold: #d9b562;
+  --red: #ff6369;
+  --orange: #ff9f0a;
+  --green: #30d158;
+  --blue: #3d8bff;
+  --map-outside: #0b0b0d;
+  --map-ground: #16161a;
+  --map-green: #1a2418;
+  --map-tree: #2c4127;
+  --map-pitch: #1f3220;
+  --map-parking: #1d1d22;
+  --map-water: #14283a;
+  --map-path: #34343c;
+  --map-road: #3a3a42;
+  --map-road-edge: #26262c;
+  --map-building: #2a2a31;
+  --map-building-named: #3a2a2c;
+  --map-roof: #222228;
+  --map-building-edge: rgba(255, 255, 255, 0.12);
+  --map-fence: rgba(224, 72, 78, 0.4);
+}
+
+@theme {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-fill: var(--fill);
+  --color-fill2: var(--fill2);
+  --color-label: var(--label);
+  --color-label2: var(--label2);
+  --color-label3: var(--label3);
+  --color-sep: var(--sep);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink2);
+  --color-red: var(--red);
+  --color-orange: var(--orange);
+  --color-green: var(--green);
+  --color-gold: var(--gold);
+  --color-blue: var(--blue);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Arabic', 'SF Pro Text', 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
+  --font-num: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--label);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+@media (min-width: 640px) {
+  body {
+    background: radial-gradient(circle at 25% 15%, #f1ede6, #dcd6cc 60%, #cbc4b8);
+  }
+  .dark body {
+    background: radial-gradient(circle at 25% 15%, #24222a, #0c0c0f);
+  }
+}
+.num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.press {
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.press:active {
+  transform: scale(0.97);
+  opacity: 0.85;
+}
+.glass {
+  background: color-mix(in srgb, var(--card) 78%, transparent);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+/* Printing a document preview prints only the document. */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: fixed;
+    inset: 0;
+    box-shadow: none;
+  }
+}
